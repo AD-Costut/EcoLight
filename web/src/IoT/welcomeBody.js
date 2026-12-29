@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import iotLogo from "../designFIles/IoT_logo_transparent_bigger.png";
 import "./welcomeBody.css";
 import { Chart } from "react-charts";
+import { isDemo, readDemoUsage } from "../demo/demo";
 
 export const WelcomeBody = () => {
   const [showVisualMenuSelected, setShowVisualMenuSelected] = useState("table");
@@ -14,6 +15,10 @@ export const WelcomeBody = () => {
     const confirmLogout = window.confirm("Are you sure you want to log out?");
     if (confirmLogout) {
       sessionStorage.clear();
+      if (isDemo) {
+        window.location.href = `${process.env.PUBLIC_URL}/login`;
+        return;
+      }
       fetch("/logout", {
         method: "POST",
         headers: {
@@ -24,7 +29,7 @@ export const WelcomeBody = () => {
         credentials: "same-origin",
       })
         .then(() => {
-          const baseURL = window.location.origin;
+          const baseURL = window.location.origin + process.env.PUBLIC_URL;
           window.location.href = `${baseURL}/login`;
         })
         .catch((error) => {
@@ -35,9 +40,11 @@ export const WelcomeBody = () => {
 
   useEffect(() => {
     const fileURL =
-      process.env.REACT_APP_USAGE_FILE_URL || "/sample-usage.txt";
+      process.env.REACT_APP_USAGE_FILE_URL ||
+      `${process.env.PUBLIC_URL}/sample-usage.txt`;
     fetch(fileURL)
       .then((response) => response.text())
+      .then((data) => (isDemo ? data.trimEnd() + readDemoUsage() : data))
       .then((data) => {
         const rows = data.split("\n").map((row) => {
           const [dateTime, timeOnSeconds] = row.split(" - Time On: ");

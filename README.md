@@ -10,6 +10,8 @@ A smart lighting system that turns a light bulb on and off from a phone, tracks 
 |---|---|---|
 | <img src="docs/images/app-light-on.png" width="180"> | <img src="docs/images/app-notification.png" width="180"> | <img src="docs/images/web-graph.png" width="420"> |
 
+**Try the online demo: [website](https://ad-costut.github.io/EcoLight/) and [phone app](https://ad-costut.github.io/EcoLight/phone)**. Both use sample data, with a simulated login and no real lamp.
+
 ## How it works
 
 1. The Android app (Kotlin) writes `On` or `Off` to a file in Firebase Storage.

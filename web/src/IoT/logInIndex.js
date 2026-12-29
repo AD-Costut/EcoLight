@@ -6,6 +6,7 @@ import googleLoginImage from "../designFIles/googlelogin.png";
 import "./logInIndex.css";
 import { signInWithGooglePopup } from "./firebase";
 import { v4 as uuidv4 } from "uuid";
+import { isDemo } from "../demo/demo";
 
 export const LogInIndex = () => {
   const [bulbOnTime, setBulbOnTime] = useState(null);
@@ -13,10 +14,12 @@ export const LogInIndex = () => {
   const logGoogleUser = async () => {
     try {
       sessionStorage.clear();
-      const response = await signInWithGooglePopup();
-      console.log(response);
+      if (!isDemo) {
+        const response = await signInWithGooglePopup();
+        console.log(response);
+      }
       const token = uuidv4();
-      const baseURL = window.location.origin;
+      const baseURL = window.location.origin + process.env.PUBLIC_URL;
       window.location.href = `${baseURL}/welcome?token=${token}`;
     } catch (error) {
       console.error("Error signing in with Google:", error.message);
