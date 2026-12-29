@@ -55,7 +55,7 @@ export const WelcomeBody = () => {
           const [date, timeOfDay] = dateTime.split(" ");
           const formattedTimeOfDay = formatTimeOfDay(timeOfDay);
           const formattedTimeOn = timeOnSeconds
-            ? (parseFloat(timeOnSeconds.split(" ")[0]) / 100).toFixed(2)
+            ? (parseFloat(timeOnSeconds.split(" ")[0]) / 60).toFixed(2)
             : timeOnSeconds;
           return [date, formattedTimeOfDay, formattedTimeOn];
         });
@@ -224,7 +224,7 @@ export const WelcomeBody = () => {
                   Time of Day
                 </th>
                 <th style={{ border: "1px solid #ddd", padding: "8px" }}>
-                  Time On
+                  Time On (minutes)
                 </th>
               </tr>
             </thead>
