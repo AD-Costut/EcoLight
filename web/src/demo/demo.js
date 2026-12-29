@@ -7,6 +7,13 @@ const USAGE_KEY = "ecoLightDemoUsage";
 // Same line format as the file the Android app uploads.
 export const readDemoUsage = () => localStorage.getItem(USAGE_KEY) || "";
 
+// Runs when the phone app, open in another tab, records new usage.
+export const onDemoUsage = (listener) => {
+  const handler = (e) => e.key === USAGE_KEY && listener(e.newValue || "");
+  window.addEventListener("storage", handler);
+  return () => window.removeEventListener("storage", handler);
+};
+
 export const logDemoUsage = (seconds) => {
   const d = new Date();
   const two = (n) => String(n).padStart(2, "0");

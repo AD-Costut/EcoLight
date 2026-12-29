@@ -13,7 +13,6 @@ export const DemoBar = () => {
   const { pathname } = useLocation();
   if (!isDemo) return null;
 
-  const website = pathname === "/phone" ? "/login" : pathname;
   return (
     <div className="demo-bar">
       <span>
@@ -21,9 +20,9 @@ export const DemoBar = () => {
       </span>
       <nav>
         {pathname === "/phone" ? (
-          <NavLink to={website}>Open the website</NavLink>
+          <NavLink to="/login" target="_blank">Open the website</NavLink>
         ) : (
-          <NavLink to="/phone">Open the phone app</NavLink>
+          <NavLink to="/phone" target="_blank">Open the phone app</NavLink>
         )}
       </nav>
     </div>

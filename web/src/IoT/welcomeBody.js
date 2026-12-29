@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import iotLogo from "../designFIles/IoT_logo_transparent_bigger.png";
 import "./welcomeBody.css";
 import { Chart } from "react-charts";
-import { isDemo, readDemoUsage } from "../demo/demo";
+import { isDemo, onDemoUsage, readDemoUsage } from "../demo/demo";
 
 export const WelcomeBody = () => {
   const [showVisualMenuSelected, setShowVisualMenuSelected] = useState("table");
@@ -10,6 +10,10 @@ export const WelcomeBody = () => {
   const [sortDirection, setSortDirection] = useState("asc");
   const [selectedDay, setSelectedDay] = useState(null);
   const [hoverData, setHoverData] = useState(null);
+
+  const [demoUsage, setDemoUsage] = useState(readDemoUsage);
+
+  useEffect(() => onDemoUsage(setDemoUsage), []);
 
   const handleLogout = () => {
     const confirmLogout = window.confirm("Are you sure you want to log out?");
@@ -44,7 +48,7 @@ export const WelcomeBody = () => {
       `${process.env.PUBLIC_URL}/sample-usage.txt`;
     fetch(fileURL)
       .then((response) => response.text())
-      .then((data) => (isDemo ? data.trimEnd() + readDemoUsage() : data))
+      .then((data) => (isDemo ? data.trimEnd() + demoUsage : data))
       .then((data) => {
         const rows = data.split("\n").map((row) => {
           const [dateTime, timeOnSeconds] = row.split(" - Time On: ");
@@ -65,7 +69,7 @@ export const WelcomeBody = () => {
       .catch((error) => {
         console.error("Error fetching file:", error);
       });
-  }, [sortDirection]);
+  }, [sortDirection, demoUsage]);
 
   const formatTimeOfDay = (timeOfDay) => {
     return timeOfDay;
